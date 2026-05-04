@@ -1,0 +1,16 @@
+<table border="1" style="width:100%">
+    <tr>
+        <th>Email</th><th>Họ Tên</th><th>Địa chỉ</th><th>Hành động</th>
+    </tr>
+    <% for(let i=0; i < datalist.length; i++) { %>
+    <tr>
+        <td><%= datalist[i].email %></td>
+        <td><%= datalist[i].firstName %> <%= datalist[i].lastName %></td>
+        <td><%= datalist[i].address %></td>
+        <td>
+            <a href="/edit-crud?id=<%= datalist[i]._id %>">Sửa</a> | 
+            <a href="/delete-crud?id=<%= datalist[i]._id %>" onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+    <% } %>
+</table>
